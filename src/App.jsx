@@ -18,6 +18,7 @@ import Orders from "./pages/Orders/Orders";
 import Users from "./pages/Users/Users";
 import MISReport from "./pages/Reports/MISReport";
 import ViewOrder from "./pages/Orders/ViewOrder";
+import KonePackingListConversion from "./pages/ExcelConverter/KonePackingListConversion";
 
 export default function App() {
     const isFetching = useIsFetching();
@@ -106,6 +107,10 @@ export default function App() {
                                 <Route
                                     path="/uploadshipment"
                                     element={<UploadShipment />}
+                                />
+                                <Route
+                                    path="/kone-packing-list/convert"
+                                    element={<KonePackingListConversion />}
                                 />
                             </Route>
 
