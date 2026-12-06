@@ -62,10 +62,19 @@ export default function KonePackingListConversion() {
 
             const blob = response.data;
 
-            const contentDisposition =
-                response.headers["content-disposition"];
 
-            let fileName = "KONE_Logistics_Upload.xlsx";
+
+            const contentDisposition = response.headers["content-disposition"];
+
+            const fileNameMatch = contentDisposition?.match(
+                /filename\*?=(?:UTF-8''|"?)([^";]+)/i
+            );
+
+            let fileName = fileNameMatch
+                ? decodeURIComponent(fileNameMatch[1].replace(/"$/, ""))
+                : "KONE_Logistics_Upload.xlsx";
+
+            
 
             const match = contentDisposition?.match(
                 /filename\*?=(?:UTF-8''|")?([^";]+)"?/i
